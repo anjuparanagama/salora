@@ -42,3 +42,29 @@ details[open] summary svg.faq-chevron {
 .card-elevated {
   box-shadow: 0 10px 30px -10px rgba(58, 5, 36, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
 }
+
+/* Infinite horizontal marquee loop */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}

@@ -23,14 +23,19 @@ export interface FaqItem {
   answer: string;
 }
 
+const rawWhatsappNumber = String(import.meta.env.PUBLIC_WHATSAPP_NUMBER || '94770000000').replace(/\D/g, '');
+const whatsappMessage = String(
+  import.meta.env.PUBLIC_WHATSAPP_MESSAGE || 'Hi Salora team, I would like to book a Salon POS demo.'
+);
+
 export const SITE_CONFIG = {
   brandName: 'Salora',
   productName: 'Salora POS',
   tagline: 'Salon & Spa Point of Sale & Management System',
   url: 'https://salora.lk',
   email: 'hello@salora.lk',
-  whatsappNumber: '94770000000',
-  whatsappUrl: 'https://wa.me/94770000000?text=Hi%20Salora%20team%2C%20I%20would%20like%20to%20book%20a%20Salon%20POS%20demo.',
+  whatsappNumber: rawWhatsappNumber,
+  whatsappUrl: `https://wa.me/${rawWhatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`,
   appUrl: '#demo',
 };
 
