@@ -1,0 +1,94 @@
+---
+import { FAQS, SITE_CONFIG } from '../data/landing';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  keywords?: string;
+}
+
+const {
+  title = 'Salora POS | Salon Management Software & POS System in Sri Lanka',
+  description = 'Cloud-based Salon & Spa POS system in Sri Lanka. Manage appointments, fast checkout, thermal receipts, staff commissions, inventory, and profit ledger in English, Sinhala & Tamil.',
+  canonicalPath = '/',
+  ogImage = '/og-image.png',
+  keywords = 'salon pos sri lanka, salon management software, beauty salon pos, barber shop pos, spa booking software, salora pos, salon billing software, sinhala salon pos',
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.url).toString();
+const ogImageUrl = new URL(ogImage, SITE_CONFIG.url).toString();
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SITE_CONFIG.productName,
+  operatingSystem: 'Web, Android, iOS, Windows, macOS',
+  applicationCategory: 'BusinessApplication',
+  description,
+  url: SITE_CONFIG.url,
+  offers: {
+    '@type': 'AggregateOffer',
+    priceCurrency: 'LKR',
+    lowPrice: '3500',
+    highPrice: '6500',
+    offerCount: '3',
+  },
+};
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_CONFIG.brandName,
+  url: SITE_CONFIG.url,
+  logo: new URL('/logo.png', SITE_CONFIG.url).toString(),
+  email: SITE_CONFIG.email,
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="keywords" content={keywords} />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="theme-color" content="#3A0524" />
+
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="alternate icon" type="image/png" href="/logo.png" />
+<link rel="apple-touch-icon" href="/og-image.png" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE_CONFIG.productName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:locale" content="en_LK" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />

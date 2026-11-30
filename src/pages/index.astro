@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import Pricing from '../components/Pricing.astro';
+import CrossPlatformAndTrust from '../components/CrossPlatformAndTrust.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout>
+  <Navbar />
+  <main id="main-content">
+    <Hero />
+    <Features />
+    <Pricing />
+    <CrossPlatformAndTrust />
+    <CtaBanner />
+    <Faq />
+  </main>
+  <Footer />
+</BaseLayout>
